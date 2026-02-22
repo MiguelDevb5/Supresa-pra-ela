@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="chuva-coracoes"></div>
+
+    <header>
+        <h1>Meu Amor, Preparei uma Surpresa! ❤️</h1>
+        <div id="contador">Calculando nosso tempo...</div>
+        <div id="regressiva">Carregando contagem para nossos 2 anos...</div>
+    </header>
+
+    <section class="galeria">
+        <div class="foto-card"><img src="fotos/foto 1.jpg"><div class="heart-icon">❤️</div></div>
+        <div class="foto-card"><img src="fotos/foto 2.jpg"><div class="heart-icon">❤️</div></div>
+        <div class="foto-card"><img src="fotos/foto 3.jpg"><div class="heart-icon">❤️</div></div>
+        <div class="foto-card"><img src="fotos/foto 4.jpg"><div class="heart-icon">❤️</div></div>
+        <div class="foto-card"><img src="fotos/foto 5.jpg"><div class="heart-icon">❤️</div></div>
+        <div class="foto-card"><img src="fotos/foto 6.jpg"><div class="heart-icon">❤️</div></div>
+    </section>
+
+    <footer>
+        <p>Desde 02/03/2024, você é o meu melhor momento.</p>
+    </footer>
+
+    <script>
+        const dataInicio = new Date(2024, 2, 2); 
+        const dataDoisAnos = new Date(2026, 2, 2);
+
+        function atualizarRelogios() {
+            const agora = new Date();
+            const diffPassado = agora - dataInicio;
+            const diasP = Math.floor(diffPassado / (1000 * 60 * 60 * 24));
+            const horasP = Math.floor((diffPassado / (1000 * 60 * 60)) % 24);
+            const minutosP = Math.floor((diffPassado / 1000 / 60) % 60);
+            const segundosP = Math.floor((diffPassado / 1000) % 60);
+            document.getElementById('contador').innerHTML = 
+                `Estamos juntos há ${diasP} dias, ${horasP}h, ${minutosP}m e ${segundosP}s!`;
+
+            const diffFuturo = dataDoisAnos - agora;
+            if (diffFuturo > 0) {
+                const diasF = Math.floor(diffFuturo / (1000 * 60 * 60 * 24));
+                const horasF = Math.floor((diffFuturo / (1000 * 60 * 60)) % 24);
+                const minutosF = Math.floor((diffFuturo / 1000 / 60) % 60);
+                const segundosF = Math.floor((diffFuturo / 1000) % 60);
+                document.getElementById('regressiva').innerHTML = 
+                    `Faltam ${diasF} dias, ${horasF}h, ${minutosF}m e ${segundosF}s para nossos 2 anos! ⏳`;
+            } else {
+                document.getElementById('regressiva').innerHTML = "FELIZ 2 ANOS! ❤️";
+            }
+        }
+
+        function criarCoracao() {
+            const coracao = document.createElement('div');
+            coracao.classList.add('coracao-caindo');
+            coracao.innerHTML = '❤️';
+            coracao.style.left = Math.random() * 100 + "vw";
+            coracao.style.animationDuration = Math.random() * 3 + 2 + "s";
+            document.getElementById('chuva-coracoes').appendChild(coracao);
+            setTimeout(() => { coracao.remove(); }, 5000);
+        }
+
+        setInterval(atualizarRelogios, 1000);
+        setInterval(criarCoracao, 300);
+        atualizarRelogios();
+    </script>
+</body>
+</html>
